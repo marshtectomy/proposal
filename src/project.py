@@ -7,7 +7,7 @@ pygame.init()
 # Windows Settings
 WIDTH, HEIGHT = 1920, 1080
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Toad Companion")
+pygame.display.set_caption("Motivational Toadie")
 
 # Color Fonts
 BG_COLOR = (34, 49, 39)
@@ -47,15 +47,25 @@ buttons = [
         "label": "Yes",
         "response": "Alright, what are you struggling with bud?",
         "expression": "happy",
+        "next_stage": "struggles",
     },
     {
         "rect": pygame.Rect(WIDTH // 2 + 20, 780, 200, 70),
         "label": "No",
         "response": "Oh alright, see ya around! *Croak.*",
         "expression": "confused",
+        "next_stage": "end", 
+    },
+],
+"struggles": [
+    {
+        "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
+        "label" : "Art Block",
+        "response": "Draw your enemy pregnant. The world is your oyster."
+        "expression": "thinking", # type: ignore
+        "next_stage": "advice_given",
     },
 ]
-
 clock = pygame.time.Clock()
 running = True
 
