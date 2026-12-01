@@ -22,7 +22,7 @@ btn_font = pygame.font.SysFont("comicsansms", 28, bold=True)
 
 def load_sprite(filename, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    filepath = os.path.join(base_dir, )
+    filepath = os.path.join(base_dir,filename)
     try:
         img = pygame.image.load(filepath).convert_alpha()
         return pygame.transform.scale(img, size)
