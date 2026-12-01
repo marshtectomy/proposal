@@ -39,7 +39,7 @@ sprites = {
 }
 
 current_expression = "neutral"
-current+text == "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
+current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
 
 buttons = [
     {
