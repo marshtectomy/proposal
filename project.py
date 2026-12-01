@@ -84,5 +84,15 @@ while running:
     text_surface = font.render(current_text, True, TEXT_COLOR)
     screen.blit(text_surface, (text_box.x + 20, text_box.y + 40))
 
+    for btn in buttons:
+        is_hovered = btn["rect"].collidepoint(mouse_pos)
+        color = BTN_HOVER if is_hovered else BTN_COLOR
+
+        pygame.draw.rect(screen, color, btn["rect"], border_radius=8)
+
+        lbl_surface = btn_font.render(btn["label"], True, BTN_TEXT)
+        lbl_rect = lbl_surface.get_rect(center=btn["rect"].center)
+        screen.blit(lbl_surface, lbl_rect)
+
 # 3. Draw Interactive Buttons
 
