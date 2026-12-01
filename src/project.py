@@ -96,9 +96,8 @@ while running:
         lbl_rect = lbl_surface.get_rect(center=btn["rect"].center)
         screen.blit(lbl_surface, lbl_rect)
 
-pygame.display.flip()
-clock.tick(60)
+    pygame.display.flip()
+    clock.tick(60)
 
 me.quit()
 exit()
-
