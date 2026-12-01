@@ -99,5 +99,5 @@ while running:
     pygame.display.flip()
     clock.tick(60)
 
-me.quit()
-exit()
+pygame.quit()
+sys.exit()
