@@ -73,9 +73,9 @@ while running:
     
     screen.fill(BG_COLOR)
 
-# Drawing
-
-# 1. Draw the toad sprite
+    toad_img = sprites[current_expression]
+    toad_rect = toad_img.get_rect(center=(WIDTH // 2, 140))
+    screen.blit(toad_img, toad_rect)
 
 # 2. Draw the dialogue text box
 
