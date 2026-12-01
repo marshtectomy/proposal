@@ -20,7 +20,16 @@ BTN_TEXT = (255, 255, 255)
 font = pygame.font.SysFont("comicsansms", 20)
 btn_font = pygame.font.SysFont("comicsansms", 18, bold=True)
 
-# 1. Load Sprites Safely
+def load_sprite(, size=(200, 200)):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    filepath = os.path.join(base_dir, )
+    try:
+        img = pygame.image.load(filepath).convert_alpha()
+        return pygame.transform.scale(img, size)
+    except FileNotFoundError:
+        surf = pygame.Surface(size)
+        surf.fill((100, 200, 200))
+        return surf
 
 # Map Expression names for PNG files 
 
