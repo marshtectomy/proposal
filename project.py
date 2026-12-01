@@ -32,15 +32,28 @@ def load_sprite(, size=(200, 200)):
         return surf
 
 sprites = {
+    "neutral": load_sprite(""),
     "happy": load_sprite(""),
     "confused": load_sprite(""),
     "thinking": load_sprite(""),
 }
 
+current_expression = "neutral"
+current+text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
 
-# 2. State and dialogue data
-
-# Define buttons: (rect, label, toad response, new expression)
+buttons = [
+    {
+        "rect": pygame.Rect(40, 410, 160, 45),
+        "label": "Yes",
+        "response": "Alright, what are you struggling with bud?",
+        "expression": "happy",
+    },
+    {
+        "rect": pygame.Rect(220, 410, 160, 45),
+        "label": "No",
+        "response": "Oh alright, see ya around! *Croak.*"
+    },
+]
 
 # 3. Main Game Loop
 
