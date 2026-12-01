@@ -32,10 +32,10 @@ def load_sprite(, size=(200, 200)):
         return surf
 
 sprites = {
-    "neutral": load_sprite(""),
-    "happy": load_sprite(""),
-    "confused": load_sprite(""),
-    "thinking": load_sprite(""),
+    "neutral": load_sprite("toad_neutral.png"),
+    "happy": load_sprite("toad_happy.png"),
+    "confused": load_sprite("toad_confused.png"),
+    "thinking": load_sprite("toad_thinking.png"),
 }
 
 current_expression = "neutral"
@@ -98,5 +98,5 @@ pygame.display.flip()
 clock.tick(60)
 
 me.quit()
-exit()
+exit()z
 
