@@ -81,7 +81,8 @@ while running:
     pygame.draw.rect(screen, BOX_COLOR, text_box, border_radius=12)
     pygame.draw.rect(screen, (60, 80, 60), text_box, width=3, border_radius=12)
 
-# Render Dialogue Text
+    text_surface = font.render(current_text, True, TEXT_COLOR)
+    screen.blit(text_surface, (text_box.x + 20, text_box.y + 40))
 
 # 3. Draw Interactive Buttons
 
