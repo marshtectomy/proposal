@@ -70,8 +70,8 @@ while running:
                 if btn["rect"].collidepoint(mouse_pos):
                     current_text = btn["response"]
                     current_expression = btn["expression"]
-
-screen.fill(BG_COLOR)
+    
+    screen.fill(BG_COLOR)
 
 # Drawing
 
