@@ -99,5 +99,5 @@ pygame.display.flip()
 clock.tick(60)
 
 me.quit()
-exit()z
+exit()
 
