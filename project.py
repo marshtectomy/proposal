@@ -55,7 +55,23 @@ buttons = [
     },
 ]
 
-# 3. Main Game Loop
+clock = pygame.time.Clock()
+running = True
+
+while running:
+    mouse_pos = pygame.mouse.get_pos()
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            for btn in buttons:
+                if btn["rect"].collidepoint(mouse_pos):
+                    current_text = btn["response"]
+                    current_expression = btn["expression"]
+
+screen.fill(BG_COLOR)
 
 # Drawing
 
