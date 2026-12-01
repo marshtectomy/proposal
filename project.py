@@ -17,10 +17,10 @@ BTN_COLOR = (88, 129, 87)
 BTN_HOVER = (115, 165, 114)
 BTN_TEXT = (255, 255, 255)
 
-font = pygame.font.SysFont("comicsansms", 20)
-btn_font = pygame.font.SysFont("comicsansms", 18, bold=True)
+font = pygame.font.SysFont("comicsansms", 32)
+btn_font = pygame.font.SysFont("comicsansms", 28, bold=True)
 
-def load_sprite(, size=(200, 200)):
+def load_sprite(, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     filepath = os.path.join(base_dir, )
     try:
@@ -43,13 +43,13 @@ current+text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you 
 
 buttons = [
     {
-        "rect": pygame.Rect(40, 410, 160, 45),
+        "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
         "label": "Yes",
         "response": "Alright, what are you struggling with bud?",
         "expression": "happy",
     },
     {
-        "rect": pygame.Rect(220, 410, 160, 45),
+        "rect": pygame.Rect(WIDTH // 2 + 20, 780, 200, 70),
         "label": "No",
         "response": "Oh alright, see ya around! *Croak.*"
     },
@@ -74,21 +74,22 @@ while running:
     screen.fill(BG_COLOR)
 
     toad_img = sprites[current_expression]
-    toad_rect = toad_img.get_rect(center=(WIDTH // 2, 140))
+    toad_rect = toad_img.get_rect(center=(WIDTH // 2, 320))
     screen.blit(toad_img, toad_rect)
 
-    text_box = pygame.Rect(40, 270, 520, 110)
-    pygame.draw.rect(screen, BOX_COLOR, text_box, border_radius=12)
-    pygame.draw.rect(screen, (60, 80, 60), text_box, width=3, border_radius=12)
+    text_box = pygame.Rect(WIDTH // 2 - 700, 560, 1400, 160)
+    pygame.draw.rect(screen, BOX_COLOR, text_box, border_radius=16)
+    pygame.draw.rect(screen, (60, 80, 60), text_box, width=4, border_radius=16)
 
     text_surface = font.render(current_text, True, TEXT_COLOR)
-    screen.blit(text_surface, (text_box.x + 20, text_box.y + 40))
+    text_rect = text_surface.get_rect(center=text_box.center)
+    screen.blit(text_surface,text_rect)
 
     for btn in buttons:
         is_hovered = btn["rect"].collidepoint(mouse_pos)
         color = BTN_HOVER if is_hovered else BTN_COLOR
 
-        pygame.draw.rect(screen, color, btn["rect"], border_radius=8)
+        pygame.draw.rect(screen, color, btn["rect"], border_radius=12)
 
         lbl_surface = btn_font.render(btn["label"], True, BTN_TEXT)
         lbl_rect = lbl_surface.get_rect(center=btn["rect"].center)
