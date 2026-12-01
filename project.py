@@ -10,6 +10,15 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Toad Companion")
 
 # Color Fonts
+BG_COLOR = (34, 49, 39)
+BOX_COLOR = (245, 240, 225)
+TEXT_COLOR = (30, 30, 30)
+BTN_COLOR = (88, 129, 87)
+BTN_HOVER = (115, 165, 114)
+BTN_TEXT = (255, 255, 255)
+
+font = pygame.font.SysFont("comicsansms", 20)
+btn_font = pygame.font.SysFont("comicsansms", 18, bold=True)
 
 # 1. Load Sprites Safely
 
