@@ -2,9 +2,12 @@ import os
 import sys
 import pygame
 
-# Initialize Pygame
+pygame.init()
 
 # Windows Settings
+WIDTH, HEIGHT = 1920, 1080
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Toad Companion")
 
 # Color Fonts
 
