@@ -31,7 +31,12 @@ def load_sprite(, size=(200, 200)):
         surf.fill((100, 200, 200))
         return surf
 
-# Map Expression names for PNG files 
+sprites = {
+    "happy": load_sprite(""),
+    "confused": load_sprite(""),
+    "thinking": load_sprite(""),
+}
+
 
 # 2. State and dialogue data
 
