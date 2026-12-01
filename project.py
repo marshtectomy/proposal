@@ -77,7 +77,9 @@ while running:
     toad_rect = toad_img.get_rect(center=(WIDTH // 2, 140))
     screen.blit(toad_img, toad_rect)
 
-# 2. Draw the dialogue text box
+    text_box = pygame.Rect(40, 270, 520, 110)
+    pygame.draw.rect(screen, BOX_COLOR, text_box, border_radius=12)
+    pygame.draw.rect(screen, (60, 80, 60), text_box, width=3, border_radius=12)
 
 # Render Dialogue Text
 
