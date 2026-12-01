@@ -51,7 +51,8 @@ buttons = [
     {
         "rect": pygame.Rect(WIDTH // 2 + 20, 780, 200, 70),
         "label": "No",
-        "response": "Oh alright, see ya around! *Croak.*"
+        "response": "Oh alright, see ya around! *Croak.*",
+        "expression": "confused",
     },
 ]
 
