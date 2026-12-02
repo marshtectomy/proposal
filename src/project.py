@@ -234,7 +234,6 @@ while running:
     screen.blit(quit_lbl, quit_lbl.get_rect(center=quit_btn_rect.center))
 
     pygame.display.flip()
-    clock.tick(60)
 
 pygame.quit()
 sys.exit()
