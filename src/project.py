@@ -178,7 +178,9 @@ while running:
             for btn in active_buttons:
                 if btn["rect"].collidepoint(mouse_pos):
                     if "responses" in btn:
-                        current_text = random.choice(btn["responses"])
+                        current_text = get_unique_quote(
+                            btn["label"], btn["responses"]
+                        )
                     else:
                         current_text = btn["response"]
                     current_expression = btn["expression"]
