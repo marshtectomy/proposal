@@ -38,7 +38,7 @@ def draw_wrapped_text(surface, text, font, color, rect):
 
     for word in words:
         test_line = " ".join(current_line + [word])
-        if font.size(test_line)[0] <=rect.width - 80
+        if font.size(test_line)[0] <=rect.width - 80:
             current_line.append(word)
         else:
             lines.append(" ".join(current_line))
