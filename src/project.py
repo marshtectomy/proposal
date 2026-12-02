@@ -32,7 +32,7 @@ def load_or_create_blip(filename="blip.wav", freq=210, duration_ms=45, volume=0.
         snd.set_volume(volume)
         return snd
 
-    sample-rate = 44100
+    sample_rate = 44100
     n_samples = int(sample_rate* (duration_ms / 1000.0))
     buf = array.array("h")
     for i in range(n_samples):
