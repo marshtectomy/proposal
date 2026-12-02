@@ -24,6 +24,16 @@ BTN_TEXT = (255, 255, 255)
 font = pygame.font.SysFont("comicsansms", 32)
 btn_font = pygame.font.SysFont("comicsansms", 28, bold=True)
 
+def load_or_create_blip(filename="blip.wav", freq=210, duration_ms=45, volume=0.18):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    filepath = os.path.join(base_dir,filename)
+    if os.path.exists(filepath):
+        snd = pygame.mixer.Sound(filepath)
+        snd.set_volume(volume)
+        return snd
+
+
+
 def load_sprite(filename, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     filepath = os.path.join(base_dir,filename)
