@@ -166,7 +166,7 @@ while running:
     text_rect = text_surface.get_rect(center=text_box.center)
     screen.blit(text_surface,text_rect)
 
-    for btn in buttons:
+    for btn in active_buttons:
         is_hovered = btn["rect"].collidepoint(mouse_pos)
         color = BTN_HOVER if is_hovered else BTN_COLOR
 
