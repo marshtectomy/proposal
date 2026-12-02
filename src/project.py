@@ -128,6 +128,11 @@ dialogue_stages = {
          }
      ],
 }
+
+current_stage = "start"
+current_expression = "neutral"
+current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
+
 clock = pygame.time.Clock()
 running = True
 
