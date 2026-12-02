@@ -58,7 +58,7 @@ dialogue_stages = {
          {
              "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
              "label": "Art Block",
-             "response": "Draw your enemy pregnant. The world is your oyster."
+             "response": "Draw your enemy pregnant. The world is your oyster.",
              "expression": "thinking",
             "next_stage": "advice_given",
          },
@@ -66,7 +66,7 @@ dialogue_stages = {
              "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
              "label": "Burnout",
              "response": "Have you tried photosynthesizing, take a break and touch some grass girl!",
-             "expression": "happy"
+             "expression": "happy",
              "next_stage": "advice_given",
          },
          {
