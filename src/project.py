@@ -41,7 +41,7 @@ def load_or_create_blip(filename="blip.wav", freq=210, duration_ms=45, volume=0.
         current_freq = freq * (1.0 - 0.5 * (i / n_samples))
         val = int(32767 * volume * envelope * math.sin(2 * math.pi * current_freq * t))
         buf.append(val)
-    return
+    return pygame.mixer.Sound(buffer=buf)
     
 def load_sprite(filename, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
