@@ -221,7 +221,11 @@ while running:
         current_int = int(visible_chars)
         if current_int - last_sound_char >= 2 and current_int <= len(current_text):
             newest_char = current_text[current_int - 1]
-            if newest_char != " " and blip_sound:
+            if (
+                newest_char != " "
+                and blip_sound
+                and not blip_channel.get_busy()
+            ):
                 blip_channel.play(blip_sound)
             last_sound_char = current_int
     else:
