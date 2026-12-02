@@ -178,6 +178,13 @@ while running:
         lbl_rect = lbl_surface.get_rect(center=btn["rect"].center)
         screen.blit(lbl_surface, lbl_rect)
 
+    quit_color = (
+        QUIT_HOVER if quit_btn_rect.collidepoint(mouse_pos) else QUIT_COLOR
+    )
+    pygame.draw.rect(screen,quit_color, quit_btn_rect, border_radius=12)
+    quit_lbl = btn_font.render("Quit", True, BTN_TEXT)
+    screen.blit(quit_lbl, quit_lbl.get_rect(center=quit_btn_rect.center))
+
     pygame.display.flip()
     clock.tick(60)
 
