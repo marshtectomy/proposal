@@ -181,7 +181,7 @@ while running:
             if quit_btn_rect.collidepoint(mouse_pos):
                 running = False
 
-            elif text_box.collidepoint(mouse_pos) and visible_chars < len():
+            elif text_box.collidepoint(mouse_pos) and visible_chars < len(current_text):
                 visible_chars = float(len(current_text))
             else:
                 for btn in active_buttons:
