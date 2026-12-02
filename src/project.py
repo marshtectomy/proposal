@@ -211,6 +211,7 @@ while running:
     pygame.draw.rect(screen, BOX_COLOR, text_box, border_radius=16)
     pygame.draw.rect(screen, (60, 80, 60), text_box, width=4, border_radius=16)
 
+    displayed_text = current_text[: int(visible_chars)]
     draw_wrapped_text(screen, current_text, font, TEXT_COLOR, text_box)
 
     for btn in active_buttons:
@@ -228,6 +229,8 @@ while running:
     )
     pygame.draw.rect(screen,quit_color, quit_btn_rect, border_radius=12)
     quit_lbl = btn_font.render("Quit", True, BTN_TEXT)
+    screen.blit(quit_lbl, quit_lbl.get_rect(center=quit_btn_rect.center))
+
     screen.blit(quit_lbl, quit_lbl.get_rect(center=quit_btn_rect.center))
 
     pygame.display.flip()
