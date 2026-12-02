@@ -81,7 +81,7 @@ dialogue_stages = {
      ],
      "struggles": [
          {
-             "rect": pygame.Rect(WIDTH // 2 - 440. 780, 260, 70),
+             "rect": pygame.Rect(WIDTH // 2 - 440, 780, 260, 70),
              "label": "Art Block",
              "response": "Draw your enemy pregnant. The world is your oyster.",
              "expression": "thinking",
