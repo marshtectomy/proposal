@@ -58,7 +58,7 @@ def draw_wrapped_text(surface, text, font, color, rect):
 
 last_quotes = {}
 
-def get_unique_quote(lable, responses):
+def get_unique_quote(label, responses):
     if len(responses) <= 1:
         return responses[0]
     last_used = last_quotes.get(label)
