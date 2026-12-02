@@ -31,6 +31,29 @@ def load_sprite(filename, size=(400, 400)):
         surf.fill((100, 200, 200))
         return surf
 
+def draw_wrapped_text(surface, text, font, color, rect):
+    words = text.split(" ")
+    lines = []
+    current_line = []
+
+    for word in words:
+        test_line = " ".join(current_line + [word])
+        if font.size(test_line)[0] <=rect.width =  80:
+            current_line.append(word)
+        else:
+            lines.append(" ".join(current_line))
+            current_line = [word]
+    lines.append(" ".join(current_line))
+
+    total_height = len(lines) * font.get_linesize()
+    start_y = rect.centery - total_height // 2
+
+    for i, line in enumerate(lines):
+        line_surf = font.render(line, True, color)
+        line_rect = line_surf.get_rect(
+            centerx=rect.centerx, top=start_y + i * font.get_liesize()
+        )
+        surface.blit(line_surf, line_rect)
 sprites = {
     "neutral": load_sprite("toad_neutral.png"),
     "happy": load_sprite("toad_happy.png"),
