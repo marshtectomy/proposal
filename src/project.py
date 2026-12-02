@@ -170,9 +170,9 @@ while running:
                         current_text = random.choice(btn["responses"])
                     else:
                         current_text = btn["response"]
-                        current_expression = btn["expression"]
-                        current_stage = btn["next_stage"]
-                        break
+                    current_expression = btn["expression"]
+                    current_stage = btn["next_stage"]
+                    break
     
     screen.fill(BG_COLOR)
 
