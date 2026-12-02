@@ -5,7 +5,7 @@ import random
 import sys
 import pygame
 
-pygame.mixer.pre_unit(44100, -16, 1, 512)
+pygame.mixer.pre_init(44100, -16, 1, 512)
 pygame.init()
 
 # Windows Settings
@@ -42,6 +42,8 @@ def load_or_create_blip(filename="blip.wav", freq=210, duration_ms=45, volume=0.
         val = int(32767 * volume * envelope * math.sin(2 * math.pi * current_freq * t))
         buf.append(val)
     return pygame.mixer.Sound(buffer=buf)
+
+blip_sound = load_or_create_blip()
     
 def load_sprite(filename, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
