@@ -89,7 +89,7 @@ dialogue_stages = {
                  "Well have you asked it to politely move?",
                  "Have you made a toadsona before? Sounds like a fun exercise!",
              ],
-             "expression": "thinking",
+             "expression": "happy",
             "next_stage": "advice_given",
          },
          {
