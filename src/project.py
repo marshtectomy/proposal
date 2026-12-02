@@ -84,21 +84,34 @@ dialogue_stages = {
          {
              "rect": pygame.Rect(WIDTH // 2 - 440, 780, 260, 70),
              "label": "Art Block",
-             "response": "Draw your enemy pregnant. The world is your oyster.",
+             "responses": [
+                 "Draw your enemy pregnant. The world is your oyster.",
+                 "Well have you asked it to politely move?",
+                 "Have you made a toadsona before? Sounds like a fun exercise!",
+             ],
              "expression": "thinking",
             "next_stage": "advice_given",
          },
          {
              "rect": pygame.Rect(WIDTH // 2 - 130, 780, 260, 70),
              "label": "Burnout",
-             "response": "Have you tried photosynthesizing, take a break and touch some grass girl!",
+             "responses": [
+                 "Have you tried photosynthesizing? Take a break and touch some grass girl!",
+                 "I'm cold blooded, so I'm an expert at doing nothing to conserve energy, try it sometime girl!",
+                 "Log off before I hop on your keyboard and merge all your layers.",
+             ]
              "expression": "happy",
              "next_stage": "advice_given",
          },
          {
              "rect": pygame.Rect(WIDTH // 2 + 180, 780, 260, 70),
              "label": "Inspiration",
-             "response": "A muse can help, for example, there's probably a handsome toad with a sexy hat out there to be your muse, could be anyone really.",
+             "responses": [
+                 "A muse can help, for example, there's probably a handsome toad with a sexy hat out there to be your muse, could be anyone really.",
+                 "If at first you don't succeed, just flip the canvas horizonatally and pretend the resulting horror was an intentional stylistic choice.",
+                 "You are literally tricking rocks with electricity into displaying feelings, give yourself some credit.",
+             ]
+
              "expression": "happy",
              "next_stage": "advice_given",
          },
