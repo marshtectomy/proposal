@@ -59,7 +59,7 @@ dialogue_stages = {
              "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
              "label": "Art Block",
              "response": "Draw your enemy pregnant. The world is your oyster."
-             "expression": "thinking", # type: ignore
+             "expression": "thinking",
             "next_stage": "advice_given",
          },
          {
