@@ -36,36 +36,73 @@ sprites = {
     "happy": load_sprite("toad_happy.png"),
     "confused": load_sprite("toad_confused.png"),
     "thinking": load_sprite("toad_thinking.png"),
+
+dialogue_stages = {
+    "start": [
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
+             "label": "Yes",
+             "response": "Alright, what are you struggling with bud?",
+             "expression": "happy",
+             "next_stage": "struggles",
+            },
+          {
+             "rect": pygame.Rect(WIDTH // 2 + 20, 780, 200, 70),
+             "label": "No",
+             "response": "Oh alright, see ya around! *Croak.*",
+             "expression": "confused",
+             "next_stage": "end", 
+            },
+     ]
+     "struggles": [
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
+             "label": "Art Block",
+             "response": "Draw your enemy pregnant. The world is your oyster."
+             "expression": "thinking", # type: ignore
+            "next_stage": "advice_given",
+         },
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "label": "Burnout",
+             "response": "Have you tried photosynthesizing, take a break and touch some grass girl!",
+             "expression": "happy"
+             "next_stage": "advice_given",
+         },
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "label": "Inspiration",
+             "response": "A muse can help, for example, there's probably a handsome toad with a sexy hat out there to be your muse, could be anyone really.",
+             "expression": "happy",
+             "next_stage": "advice_given",
+         },
+     ],
+     "advice_given": [
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "label": "Not exactly what I was looking for.",
+             "response": "Oh, okay then. What else is on your mind?",
+             "expression": "confused",
+             "next_stage": "struggles",
+         },
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "label": "Thanks Toadie!",
+             "response": "Glad to help, you got this my goated artist! *Happy croak!*",
+             "expression": "happy",
+             "next_stage": "end",
+         }
+     ],
+     "end": [
+         {
+             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "label": "Talk Again",
+             "response": "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?",
+             "expression": "neutral",
+             "next_stage": "start",
+         }
+     ],
 }
-
-current_expression = "neutral"
-current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
-
-buttons = [
-    {
-        "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
-        "label": "Yes",
-        "response": "Alright, what are you struggling with bud?",
-        "expression": "happy",
-        "next_stage": "struggles",
-    },
-    {
-        "rect": pygame.Rect(WIDTH // 2 + 20, 780, 200, 70),
-        "label": "No",
-        "response": "Oh alright, see ya around! *Croak.*",
-        "expression": "confused",
-        "next_stage": "end", 
-    },
-],
-"struggles": [
-    {
-        "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
-        "label" : "Art Block",
-        "response": "Draw your enemy pregnant. The world is your oyster."
-        "expression": "thinking", # type: ignore
-        "next_stage": "advice_given",
-    },
-]
 clock = pygame.time.Clock()
 running = True
 
