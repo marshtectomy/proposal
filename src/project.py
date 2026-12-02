@@ -54,12 +54,14 @@ def draw_wrapped_text(surface, text, font, color, rect):
             centerx=rect.centerx, top=start_y + i * font.get_liesize()
         )
         surface.blit(line_surf, line_rect)
+
 sprites = {
     "neutral": load_sprite("toad_neutral.png"),
     "happy": load_sprite("toad_happy.png"),
     "confused": load_sprite("toad_confused.png"),
     "thinking": load_sprite("toad_thinking.png"),
 }
+
 dialogue_stages = {
     "start": [
          {
