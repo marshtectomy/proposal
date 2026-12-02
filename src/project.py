@@ -149,6 +149,8 @@ while running:
             running = False
 
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if quit_btn_rect.collidepoint(mouse_pos):
+                running = False
             for btn in active_buttons:
                 if btn["rect"].collidepoint(mouse_pos):
                     current_text = btn["response"]
