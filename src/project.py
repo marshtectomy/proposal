@@ -36,7 +36,7 @@ sprites = {
     "happy": load_sprite("toad_happy.png"),
     "confused": load_sprite("toad_confused.png"),
     "thinking": load_sprite("toad_thinking.png"),
-
+}
 dialogue_stages = {
     "start": [
          {
@@ -53,7 +53,7 @@ dialogue_stages = {
              "expression": "confused",
              "next_stage": "end", 
             },
-     ]
+     ],
      "struggles": [
          {
              "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
