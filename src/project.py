@@ -1,5 +1,3 @@
-import array
-import math
 import os
 import random
 import sys
@@ -24,26 +22,18 @@ BTN_TEXT = (255, 255, 255)
 font = pygame.font.SysFont("comicsansms", 32)
 btn_font = pygame.font.SysFont("comicsansms", 28, bold=True)
 
-def load_or_create_blip(filename="blip.wav", freq=210, duration_ms=45, volume=0.18):
+def load_sound(filename, volume=0.3):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     filepath = os.path.join(base_dir,filename)
-    if os.path.exists(filepath):
+    try:
         snd = pygame.mixer.Sound(filepath)
         snd.set_volume(volume)
         return snd
+    except FileNotFoundError:
+        print(f"Warning: '{filename}' not found in script folder!")
+        return None
 
-    sample_rate = 44100
-    n_samples = int(sample_rate* (duration_ms / 1000.0))
-    buf = array.array("h")
-    for i in range(n_samples):
-        t = i / sample_rate
-        envelope = math.sin(math.pi * (i / n_samples))
-        current_freq = freq * (1.0 - 0.5 * (i / n_samples))
-        val = int(32767 * volume * envelope * math.sin(2 * math.pi * current_freq * t))
-        buf.append(val)
-    return pygame.mixer.Sound(buffer=buf)
-
-blip_sound = load_or_create_blip()
+blip_sound = load_sound("sans.mp3", volume = 0.3)
     
 def load_sprite(filename, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -182,6 +172,7 @@ current_expression = "neutral"
 current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
 
 visible_chars = 0.0
+last_sound_char = 0
 TEXT_SPEED = 45.0
 text_box = pygame.Rect(WIDTH // 2 - 700, 560, 1400, 160)
 
@@ -219,12 +210,19 @@ while running:
                         current_expression = btn["expression"]
                         current_stage = btn["next_stage"]
                         visible_chars = 0.0
+                        last_sound_char = 0
                         break
     if visible_chars < len(current_text):
         visible_chars = min(
             float(len(current_text)), visible_chars + TEXT_SPEED * dt
         )
-    
+        current_int = int(visible_chars)
+        if current_int - last_sound_char >= 2 and current_int <= len(current_text):
+            newest_char = current_text[current_int - 1]
+            if newest_char != " " and blip_sound:
+                blip_sound.play()
+            last_sound_char = current_int
+
     screen.fill(BG_COLOR)
 
     toad_img = sprites[current_expression]
@@ -253,8 +251,6 @@ while running:
     )
     pygame.draw.rect(screen,quit_color, quit_btn_rect, border_radius=12)
     quit_lbl = btn_font.render("Quit", True, BTN_TEXT)
-    screen.blit(quit_lbl, quit_lbl.get_rect(center=quit_btn_rect.center))
-
     screen.blit(quit_lbl, quit_lbl.get_rect(center=quit_btn_rect.center))
 
     pygame.display.flip()
