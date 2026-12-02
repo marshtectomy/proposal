@@ -198,7 +198,7 @@ while running:
                         break
     if visible_chars < len(current_text):
         visible_chars = min(
-            float(len(current_text)), visible_chrs + TEXT-SPEED * dt
+            float(len(current_text)), visible_chars + TEXT_SPEED * dt
         )
     
     screen.fill(BG_COLOR)
