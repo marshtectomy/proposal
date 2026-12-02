@@ -109,9 +109,8 @@ dialogue_stages = {
              "responses": [
                  "A muse can help, for example, there's probably a handsome toad with a sexy hat out there to be your muse, could be anyone really.",
                  "If at first you don't succeed, just flip the canvas horizonatally and pretend the resulting horror was an intentional stylistic choice.",
-                 "You are literally tricking rocks with electricity into displaying feelings, give yourself some credit.",
+                 "You are literally tricking rocks with electricity into displaying feelings, give yourself some credit!",
              ],
-
              "expression": "happy",
              "next_stage": "advice_given",
          },
