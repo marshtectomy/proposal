@@ -81,21 +81,21 @@ dialogue_stages = {
      ],
      "struggles": [
          {
-             "rect": pygame.Rect(WIDTH // 2 - 220, 780, 200, 70),
+             "rect": pygame.Rect(WIDTH // 2 - 440. 780, 260, 70),
              "label": "Art Block",
              "response": "Draw your enemy pregnant. The world is your oyster.",
              "expression": "thinking",
             "next_stage": "advice_given",
          },
          {
-             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "rect": pygame.Rect(WIDTH // 2 - 130, 780, 260, 70),
              "label": "Burnout",
              "response": "Have you tried photosynthesizing, take a break and touch some grass girl!",
              "expression": "happy",
              "next_stage": "advice_given",
          },
          {
-             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "rect": pygame.Rect(WIDTH // 2 + 180, 780, 260, 70),
              "label": "Inspiration",
              "response": "A muse can help, for example, there's probably a handsome toad with a sexy hat out there to be your muse, could be anyone really.",
              "expression": "happy",
@@ -104,14 +104,14 @@ dialogue_stages = {
      ],
      "advice_given": [
          {
-             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 560, 70),
+             "rect": pygame.Rect(WIDTH // 2 - 470, 780, 560, 70),
              "label": "Not exactly what I was looking for.",
              "response": "Oh, okay then. What else is on your mind?",
              "expression": "confused",
              "next_stage": "struggles",
          },
          {
-             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "rect": pygame.Rect(WIDTH // 2 + 130, 780, 340, 70),
              "label": "Thanks Toadie!",
              "response": "Glad to help, you got this my goated artist! *Happy croak!*",
              "expression": "happy",
