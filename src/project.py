@@ -166,10 +166,13 @@ while running:
                 running = False
             for btn in active_buttons:
                 if btn["rect"].collidepoint(mouse_pos):
-                    current_text = btn["response"]
-                    current_expression = btn["expression"]
-                    current_stage = btn["next_stage"]
-                    break
+                    if "responses" in btn:
+                        current_text = random.choice(btn["responses"])
+                    else:
+                        current_text = btn["response"]
+                        current_expression = btn["expression"]
+                        current_stage = btn["next_stage"]
+                        break
     
     screen.fill(BG_COLOR)
 
