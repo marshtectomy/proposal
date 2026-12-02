@@ -1,8 +1,11 @@
+import array
+import math
 import os
 import random
 import sys
 import pygame
 
+pygame.mixer.pre_unit(44100, -16, 1, 512)
 pygame.init()
 
 # Windows Settings
