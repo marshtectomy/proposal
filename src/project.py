@@ -149,6 +149,8 @@ while running:
                 if btn["rect"].collidepoint(mouse_pos):
                     current_text = btn["response"]
                     current_expression = btn["expression"]
+                    current_stage = btn["next_stage"]
+                    break
     
     screen.fill(BG_COLOR)
 
