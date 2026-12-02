@@ -157,6 +157,10 @@ current_stage = "start"
 current_expression = "neutral"
 current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
 
+visible_chars = 0.0
+TEXT_SPOOD = 45.0
+text_bos = pygame.Rect(WIDTH // 2 - 700, 560, 1400, 160)
+
 clock = pygame.time.Clock()
 running = True
 
@@ -165,6 +169,7 @@ QUIT_HOVER = (200, 85, 85)
 quit_btn_rect = pygame.Rect(WIDTH - 190, 40, 150, 55)
 
 while running:
+    dt = clock.tick(60) / 1000.0
     mouse_pos = pygame.mouse.get_pos()
     active_buttons = dialogue_stages[current_stage]
 
@@ -175,17 +180,22 @@ while running:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if quit_btn_rect.collidepoint(mouse_pos):
                 running = False
-            for btn in active_buttons:
-                if btn["rect"].collidepoint(mouse_pos):
-                    if "responses" in btn:
-                        current_text = get_unique_quote(
-                            btn["label"], btn["responses"]
-                        )
-                    else:
-                        current_text = btn["response"]
-                    current_expression = btn["expression"]
-                    current_stage = btn["next_stage"]
-                    break
+
+            elif text_box.collidepoint(mouse_pos) and visible_chars < len():
+                visible_chars = float(len(current_text))
+            else:
+                for btn in active_buttons:
+                    if btn["rect"].collidepoint(mouse_pos):
+                        if "responses" in btn:
+                            current_text = get_unique_quote(
+                                btn["label"], btn["responses"]
+                            )
+                        else:
+                            current_text = btn["response"]
+                        current_expression = btn["expression"]
+                        current_stage = btn["next_stage"]
+                        visible_chars = 0.0
+                        break
     
     screen.fill(BG_COLOR)
 
