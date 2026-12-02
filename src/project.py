@@ -104,7 +104,7 @@ dialogue_stages = {
      ],
      "advice_given": [
          {
-             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 200, 70),
+             "rect": pygame.Rect(WIDTH // 2 - 145, 780, 560, 70),
              "label": "Not exactly what I was looking for.",
              "response": "Oh, okay then. What else is on your mind?",
              "expression": "confused",
