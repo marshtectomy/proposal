@@ -136,6 +136,10 @@ current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you 
 clock = pygame.time.Clock()
 running = True
 
+QUIT_COLOR = (165, 65, 65)
+QUIT_HOVER = (200, 85, 85)
+quit_btn_rect = pygame.Rect(WIDTH - 190, 40, 150, 55)
+
 while running:
     mouse_pos = pygame.mouse.get_pos()
     active_buttons = dialogue_stages[current_stage]
