@@ -138,13 +138,14 @@ running = True
 
 while running:
     mouse_pos = pygame.mouse.get_pos()
+    active_buttons = dialogue_stages[current_stage]
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            for btn in buttons:
+            for btn in active_buttons:
                 if btn["rect"].collidepoint(mouse_pos):
                     current_text = btn["response"]
                     current_expression = btn["expression"]
