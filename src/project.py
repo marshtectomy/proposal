@@ -56,6 +56,17 @@ def draw_wrapped_text(surface, text, font, color, rect):
         )
         surface.blit(line_surf, line_rect)
 
+last_quotes = {}
+
+def get_unique_quote(lable, responses):
+    if len(responses) <= 1:
+        return responses[0]
+    last_used = last_quotes.get(label)
+    choices = [q for q in responses if q != last_used]
+    chosen = random.choice(choices)
+    last_quotes[label] = chosen
+    return chosen
+
 sprites = {
     "neutral": load_sprite("toad_neutral.png"),
     "happy": load_sprite("toad_happy.png"),
