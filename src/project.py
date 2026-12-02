@@ -196,6 +196,10 @@ while running:
                         current_stage = btn["next_stage"]
                         visible_chars = 0.0
                         break
+    if visible_chars < len(current_text):
+        visible_chars = min(
+            float(len(current_text)), visible_chrs + TEXT-SPEED * dt
+        )
     
     screen.fill(BG_COLOR)
 
