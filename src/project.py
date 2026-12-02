@@ -158,8 +158,8 @@ current_expression = "neutral"
 current_text = "*Croak.* Hello fellow artist! I am Motivational Toadie, are you in need of motivation?"
 
 visible_chars = 0.0
-TEXT_SPOOD = 45.0
-text_bos = pygame.Rect(WIDTH // 2 - 700, 560, 1400, 160)
+TEXT_SPEED = 45.0
+text_box = pygame.Rect(WIDTH // 2 - 700, 560, 1400, 160)
 
 clock = pygame.time.Clock()
 running = True
