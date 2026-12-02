@@ -162,9 +162,7 @@ while running:
     pygame.draw.rect(screen, BOX_COLOR, text_box, border_radius=16)
     pygame.draw.rect(screen, (60, 80, 60), text_box, width=4, border_radius=16)
 
-    text_surface = font.render(current_text, True, TEXT_COLOR)
-    text_rect = text_surface.get_rect(center=text_box.center)
-    screen.blit(text_surface,text_rect)
+   draw_wrapped_text(screen, current_text, font, TEXT_COLOR, text_box)
 
     for btn in active_buttons:
         is_hovered = btn["rect"].collidepoint(mouse_pos)
