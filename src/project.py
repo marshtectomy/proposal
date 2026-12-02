@@ -34,6 +34,7 @@ def load_sound(filename, volume=0.3):
         return None
 
 blip_sound = load_sound("sans.mp3", volume = 0.3)
+blip_channel = pygame.mixer.Channel(0)
     
 def load_sprite(filename, size=(400, 400)):
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -198,6 +199,7 @@ while running:
 
             elif text_box.collidepoint(mouse_pos) and visible_chars < len(current_text):
                 visible_chars = float(len(current_text))
+                blip_channel.stop()
             else:
                 for btn in active_buttons:
                     if btn["rect"].collidepoint(mouse_pos):
@@ -220,8 +222,10 @@ while running:
         if current_int - last_sound_char >= 2 and current_int <= len(current_text):
             newest_char = current_text[current_int - 1]
             if newest_char != " " and blip_sound:
-                blip_sound.play()
+                blip_sound.play(blip_sound)
             last_sound_char = current_int
+    else:
+        blip_channel.stop()
 
     screen.fill(BG_COLOR)
 
